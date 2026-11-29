@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import connectToDB from './config/connection.js';
-
+import routes from './routes/index.js';
 
 const app = express();
 const port = process.env.PORT || 3000
@@ -13,6 +13,7 @@ app.get('/', (req, res) => {
     res.send("Task Master")
 })
 
+app.use(routes);
 
 await connectToDB();
 
