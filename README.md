@@ -30,3 +30,17 @@
 | `status`      | String                   | enum: `To Do`, `In Progress`, `Done`; default `To Do`  |
 | `project`     | ObjectId ref `Project`   | required, set from the `:projectId` route parameter    |
 
+
+## API endpoints
+
+### Users
+
+| Method | Endpoint              | Description                                      | Success |
+| :----- | :-------------------- | :----------------------------------------------- | :------ |
+| POST   | `/api/users/register` | Create a user                                    | 201     |
+| POST   | `/api/users/login`    | Verify email and password                        | 200     |
+
+Register body: `{ "username": "...", "email": "...", "password": "..." }`
+Register response: `{ "token": "......", "user": {....} }`
+Login body: `{ "email": "...", "password": "..." }`
+Login response: `{ "message": "Login successful","token": "......", "user": {....} }`

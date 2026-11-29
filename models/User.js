@@ -29,9 +29,6 @@ const userSchema = new Schema(
       select: false,
     },
   },
-  {//automatically creates createdAt and updatedAt timestamps.
-    timestamps: true,
-  }
 );
 
 userSchema.set('toJSON', {
