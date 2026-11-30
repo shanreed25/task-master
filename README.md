@@ -44,3 +44,14 @@ Register body: `{ "username": "...", "email": "...", "password": "..." }`
 Register response: `{ "token": "......", "user": {....} }`
 Login body: `{ "email": "...", "password": "..." }`
 Login response: `{ "message": "Login successful","token": "......", "user": {....} }`
+
+
+### Projects (token required on every route)
+
+| Method | Endpoint            | Description                                                  | Success |
+| :----- | :------------------ | :----------------------------------------------------------- | :------ |
+| POST   | `/api/projects`     | Create a project for the logged in user                      | 201     |
+| GET    | `/api/projects`     | List only the projects that belong to the logged in user     | 200     |
+| GET    | `/api/projects/:id` | Get one project that belong to the logged in user            | 200     |
+| PUT    | `/api/projects/:id` | Update a project that belong to the logged in user           | 200     |
+| DELETE | `/api/projects/:id` | Delete a project that belong to the logged in user           | 200     |
