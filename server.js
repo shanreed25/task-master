@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import connectToDB from './config/connection.js';
 import routes from './routes/index.js';
+import errorHandler from './utils/errorHandler.js';
 
 const app = express();
 const port = process.env.PORT || 3000
@@ -14,6 +15,8 @@ app.get('/', (req, res) => {
 })
 
 app.use(routes);
+
+app.use(errorHandler);
 
 await connectToDB();
 
