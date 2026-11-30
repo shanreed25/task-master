@@ -43,4 +43,29 @@ router.post("/", async (req, res) => {
   res.status(201).json(project);
 });
 
+// PUT /api/projects/:id
+router.put("/:id", async (req, res) => {
+  const project = await Project.findById(req.params.id);
+
+  if (!project) {
+    res.status(404).json({ message: "Project not found" });
+    return;
+  }
+
+  if (project.user.toString() !== req.user._id) {
+    res
+      .status(403)
+      .json({ message: "You do not have permission to access this project" });
+    return;
+  }
+
+  const { name, description } = req.body; // only name and description can be updated
+  if (name !== undefined) project.name = name;
+  if (description !== undefined) project.description = description;
+  
+  await project.save();
+
+  res.json(project);
+});
+
 export default router;
