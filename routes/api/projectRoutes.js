@@ -68,4 +68,26 @@ router.put("/:id", async (req, res) => {
   res.json(project);
 });
 
+// DELETE /api/projects/:id
+// Deletes a project after the ownership check.
+router.delete('/:id', async (req, res) => {
+  const project = await Project.findById(req.params.id);
+
+  if (!project) {
+    res.status(404).json({ message: "Project not found" });
+    return;
+  }
+
+  if (project.user.toString() !== req.user._id) {
+    res
+      .status(403)
+      .json({ message: "You do not have permission to access this project" });
+    return;
+  }
+
+  await project.deleteOne();
+
+  res.json({ message: 'Project deleted' });
+});
+
 export default router;
