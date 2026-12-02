@@ -88,4 +88,32 @@ router.put("/tasks/:taskId", async (req, res) => {
   res.json(task);
 });
 
+// DELETE /api/tasks/:taskId
+
+router.delete("/tasks/:taskId", async (req, res) => {
+  const task = await Task.findById(req.params.taskId);
+
+  if (!task) {
+    res.status(404).json({ message: "Task not found" });
+    return;
+  }
+
+  const project = await Project.findById(task.project);
+
+  if (!project) {
+    res.status(404).json({ message: "Project not found" });
+    return;
+  }
+
+  if (project.user.toString() !== req.user._id) {
+    res
+      .status(403)
+      .json({ message: "You do not have permission to access this project" });
+    return;
+  }
+
+  await task.deleteOne();
+  res.json({ message: "Task deleted" });
+});
+
 export default router;
