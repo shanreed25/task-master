@@ -12,6 +12,11 @@ router.use('/users', userRoutes);
 router.use('/projects', projectRoutes);
 
 // /api
+/* 
+tasks routes need two different kind of routes 
+/projects/:projectId/tasks and /tasks/:taskId
+each path implmentation is inside taskRoute.js
+*/
 router.use('/', taskRoutes);
 
 export default router;

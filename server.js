@@ -7,7 +7,7 @@ import errorHandler from './utils/errorHandler.js';
 const app = express();
 const port = process.env.PORT || 3000
 
-// Parse JSON request bodies so req.body is available in the routes
+
 app.use(express.json());
 
 app.get('/', (req, res) => {
