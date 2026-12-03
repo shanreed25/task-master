@@ -40,10 +40,10 @@
 | POST   | `/api/users/register` | Create a user                                    | 201     |
 | POST   | `/api/users/login`    | Verify email and password                        | 200     |
 
-Register body: `{ "username": "...", "email": "...", "password": "..." }`
-Register response: `{ "token": "......", "user": {....} }`
-Login body: `{ "email": "...", "password": "..." }`
-Login response: `{ "message": "Login successful","token": "......", "user": {....} }`
+- Register body: `{ "username": "...", "email": "...", "password": "..." }`
+- Register response: `{ "token": "......", "user": {....} }`
+- Login body: `{ "email": "...", "password": "..." }`
+- Login response: `{ "message": "Login successful","token": "......", "user": {....} }`
 
 
 ### Projects
