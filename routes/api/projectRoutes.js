@@ -62,7 +62,7 @@ router.put("/:id", async (req, res) => {
   const { name, description } = req.body; // only name and description can be updated
   if (name !== undefined) project.name = name;
   if (description !== undefined) project.description = description;
-  
+
   await project.save();
 
   res.json(project);
@@ -70,7 +70,7 @@ router.put("/:id", async (req, res) => {
 
 // DELETE /api/projects/:id
 // Deletes a project after the ownership check.
-router.delete('/:id', async (req, res) => {
+router.delete("/:id", async (req, res) => {
   const project = await Project.findById(req.params.id);
 
   if (!project) {
@@ -85,9 +85,15 @@ router.delete('/:id', async (req, res) => {
     return;
   }
 
+  /*
+    without this tasks are left pointing at a project that no longer exists
+    this will delete every task that belongs to this project 
+  */
+  await Task.deleteMany({ project: project._id });
+
   await project.deleteOne();
 
-  res.json({ message: 'Project deleted' });
+  res.json({ message: "Project deleted" });
 });
 
 export default router;
